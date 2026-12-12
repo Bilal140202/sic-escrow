@@ -1,0 +1,15 @@
+{
+  "name": "sic-task-board",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only SIC task board for Base mainnet. No wallet, no keys, no backend, no tracking.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}

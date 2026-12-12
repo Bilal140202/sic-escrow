@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https: http:; base-uri 'none'; form-action 'none'; object-src 'none'"
+    />
+    <meta
+      name="description"
+      content="Read-only view of SIC escrow tasks on Base mainnet. No wallet, no keys, no backend, no tracking."
+    />
+    <title>SIC task board — Base mainnet</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='system-ui,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ESIC%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#tasks">Skip to tasks</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">SIC</span>
+          <div>
+            <h1>SIC task board</h1>
+            <p class="tagline">
+              Read-only view of <strong>SICEscrow</strong> tasks on Base mainnet.
+              No wallet, no keys, no backend.
+            </p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="refresh" class="button" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="wrap">
+        <div id="summary" class="summary" aria-label="Task summary"></div>
+        <p id="load-status" class="load-status" role="status" aria-live="polite"></p>
+      </div>
+    </header>
+
+    <main class="wrap" id="main">
+      <section class="controls" aria-label="Task filters">
+        <div class="filter-field">
+          <label for="status-filter">Status</label>
+          <select id="status-filter" name="status">
+            <option value="all">All statuses</option>
+            <optgroup label="Active">
+              <option value="1">Open</option>
+              <option value="2">Assigned</option>
+              <option value="3">Submitted</option>
+              <option value="4">Disputed</option>
+            </optgroup>
+            <optgroup label="Settled">
+              <option value="5">Accepted</option>
+              <option value="7">Resolved</option>
+              <option value="6">Refunded</option>
+              <option value="8">Cancelled</option>
+            </optgroup>
+          </select>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </section>
+
+      <div id="notice" class="notice" role="alert" hidden></div>
+
+      <section id="tasks" class="tasks" aria-label="SIC tasks" aria-live="polite">
+        <p id="empty" class="empty" hidden></p>
+      </section>
+
+      <noscript>
+        <p class="notice notice--error">
+          This page needs JavaScript to read the SIC contract from a public Base RPC.
+          It does not use a wallet or a backend.
+        </p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div class="footer-block">
+          <span class="footer-label">Contract</span>
+          <a id="contract-link" class="mono" href="https://basescan.org/address/0x6a156bb17046cb941b79ac7691b242163f98a472" target="_blank" rel="noopener noreferrer">0x6a156bb17046cb941b79ac7691b242163f98a472</a>
+          <span id="version" class="footer-note">Version —</span>
+        </div>
+        <div class="footer-block">
+          <span class="footer-label">Settlement token</span>
+          <a id="usdc-link" class="mono" href="https://basescan.org/address/0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" target="_blank" rel="noopener noreferrer">0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</a>
+          <span class="footer-note">Circle USDC (6 decimals)</span>
+        </div>
+        <div class="footer-block">
+          <span class="footer-label">Data source</span>
+          <span id="rpc-info" class="footer-note">Public Base RPC</span>
+          <span id="updated" class="footer-note"></span>
+        </div>
+        <div class="footer-block footer-block--wide">
+          <span id="footer-meta" class="footer-note">Read-only · no wallet · no keys · no backend · no tracking</span>
+          <span class="footer-note">
+            MIT licensed. The contract is AI-reviewed only, not independently audited.
+            Verify amounts and statuses on BaseScan before relying on them.
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
